@@ -10,11 +10,7 @@ https://docs.amplication.com/how-to/custom-code
 ------------------------------------------------------------------------------
   */
 import { PrismaService } from "../../prisma/prisma.service";
-import {
-  Prisma,
-  Device as PrismaDevice,
-  DbcParsedData as PrismaDbcParsedData,
-} from "@prisma/client";
+import { Prisma, Device as PrismaDevice } from "@prisma/client";
 
 export class DeviceServiceBase {
   constructor(protected readonly prisma: PrismaService) {}
@@ -39,16 +35,5 @@ export class DeviceServiceBase {
   }
   async deleteDevice(args: Prisma.DeviceDeleteArgs): Promise<PrismaDevice> {
     return this.prisma.device.delete(args);
-  }
-
-  async findDbcParsedDataItems(
-    parentId: string,
-    args: Prisma.DbcParsedDataFindManyArgs
-  ): Promise<PrismaDbcParsedData[]> {
-    return this.prisma.device
-      .findUniqueOrThrow({
-        where: { id: parentId },
-      })
-      .dbcParsedDataItems(args);
   }
 }

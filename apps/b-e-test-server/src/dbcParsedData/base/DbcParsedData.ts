@@ -26,7 +26,6 @@ import {
 
 import { Type } from "class-transformer";
 import { DbcCategory } from "../../dbcCategory/base/DbcCategory";
-import { Device } from "../../device/base/Device";
 import { FileImportLog } from "../../fileImportLog/base/FileImportLog";
 import { User } from "../../user/base/User";
 
@@ -96,15 +95,6 @@ class DbcParsedData {
     nullable: true,
   })
   description!: string | null;
-
-  @ApiProperty({
-    required: false,
-    type: () => Device,
-  })
-  @ValidateNested()
-  @Type(() => Device)
-  @IsOptional()
-  device?: Device | null;
 
   @ApiProperty({
     required: false,

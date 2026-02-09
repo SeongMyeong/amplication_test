@@ -22,9 +22,6 @@ import { Device } from "./Device";
 import { DeviceFindManyArgs } from "./DeviceFindManyArgs";
 import { DeviceWhereUniqueInput } from "./DeviceWhereUniqueInput";
 import { DeviceUpdateInput } from "./DeviceUpdateInput";
-import { DbcParsedDataFindManyArgs } from "../../dbcParsedData/base/DbcParsedDataFindManyArgs";
-import { DbcParsedData } from "../../dbcParsedData/base/DbcParsedData";
-import { DbcParsedDataWhereUniqueInput } from "../../dbcParsedData/base/DbcParsedDataWhereUniqueInput";
 
 export class DeviceControllerBase {
   constructor(protected readonly service: DeviceService) {}
@@ -138,113 +135,5 @@ export class DeviceControllerBase {
       }
       throw error;
     }
-  }
-
-  @common.Get("/:id/dbcParsedDataItems")
-  @ApiNestedQuery(DbcParsedDataFindManyArgs)
-  async findDbcParsedDataItems(
-    @common.Req() request: Request,
-    @common.Param() params: DeviceWhereUniqueInput
-  ): Promise<DbcParsedData[]> {
-    const query = plainToClass(DbcParsedDataFindManyArgs, request.query);
-    const results = await this.service.findDbcParsedDataItems(params.id, {
-      ...query,
-      select: {
-        codeName: true,
-        codeValue: true,
-        createdAt: true,
-        dataType: true,
-
-        dbcCategory: {
-          select: {
-            id: true,
-          },
-        },
-
-        description: true,
-
-        device: {
-          select: {
-            id: true,
-          },
-        },
-
-        fileImportLog: {
-          select: {
-            id: true,
-          },
-        },
-
-        id: true,
-        rawData: true,
-        sourceLine: true,
-        updatedAt: true,
-
-        user: {
-          select: {
-            id: true,
-          },
-        },
-
-        valid: true,
-      },
-    });
-    if (results === null) {
-      throw new errors.NotFoundException(
-        `No resource was found for ${JSON.stringify(params)}`
-      );
-    }
-    return results;
-  }
-
-  @common.Post("/:id/dbcParsedDataItems")
-  async connectDbcParsedDataItems(
-    @common.Param() params: DeviceWhereUniqueInput,
-    @common.Body() body: DbcParsedDataWhereUniqueInput[]
-  ): Promise<void> {
-    const data = {
-      dbcParsedDataItems: {
-        connect: body,
-      },
-    };
-    await this.service.updateDevice({
-      where: params,
-      data,
-      select: { id: true },
-    });
-  }
-
-  @common.Patch("/:id/dbcParsedDataItems")
-  async updateDbcParsedDataItems(
-    @common.Param() params: DeviceWhereUniqueInput,
-    @common.Body() body: DbcParsedDataWhereUniqueInput[]
-  ): Promise<void> {
-    const data = {
-      dbcParsedDataItems: {
-        set: body,
-      },
-    };
-    await this.service.updateDevice({
-      where: params,
-      data,
-      select: { id: true },
-    });
-  }
-
-  @common.Delete("/:id/dbcParsedDataItems")
-  async disconnectDbcParsedDataItems(
-    @common.Param() params: DeviceWhereUniqueInput,
-    @common.Body() body: DbcParsedDataWhereUniqueInput[]
-  ): Promise<void> {
-    const data = {
-      dbcParsedDataItems: {
-        disconnect: body,
-      },
-    };
-    await this.service.updateDevice({
-      where: params,
-      data,
-      select: { id: true },
-    });
   }
 }

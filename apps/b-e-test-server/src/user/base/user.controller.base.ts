@@ -178,12 +178,6 @@ export class UserControllerBase {
 
         description: true,
 
-        device: {
-          select: {
-            id: true,
-          },
-        },
-
         fileImportLog: {
           select: {
             id: true,

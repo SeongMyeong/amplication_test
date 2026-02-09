@@ -11,26 +11,13 @@ https://docs.amplication.com/how-to/custom-code
   */
 import { InputType, Field } from "@nestjs/graphql";
 import { ApiProperty } from "@nestjs/swagger";
-import { DbcParsedDataListRelationFilter } from "../../dbcParsedData/base/DbcParsedDataListRelationFilter";
-import { ValidateNested, IsOptional } from "class-validator";
-import { Type } from "class-transformer";
 import { StringNullableFilter } from "../../util/StringNullableFilter";
+import { Type } from "class-transformer";
+import { IsOptional } from "class-validator";
 import { StringFilter } from "../../util/StringFilter";
 
 @InputType()
 class DeviceWhereInput {
-  @ApiProperty({
-    required: false,
-    type: () => DbcParsedDataListRelationFilter,
-  })
-  @ValidateNested()
-  @Type(() => DbcParsedDataListRelationFilter)
-  @IsOptional()
-  @Field(() => DbcParsedDataListRelationFilter, {
-    nullable: true,
-  })
-  dbcParsedDataItems?: DbcParsedDataListRelationFilter;
-
   @ApiProperty({
     required: false,
     type: StringNullableFilter,

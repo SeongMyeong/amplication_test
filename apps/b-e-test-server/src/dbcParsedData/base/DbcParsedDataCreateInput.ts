@@ -25,7 +25,6 @@ import {
 
 import { DbcCategoryWhereUniqueInput } from "../../dbcCategory/base/DbcCategoryWhereUniqueInput";
 import { Type } from "class-transformer";
-import { DeviceWhereUniqueInput } from "../../device/base/DeviceWhereUniqueInput";
 import { FileImportLogWhereUniqueInput } from "../../fileImportLog/base/FileImportLogWhereUniqueInput";
 import { UserWhereUniqueInput } from "../../user/base/UserWhereUniqueInput";
 
@@ -90,18 +89,6 @@ class DbcParsedDataCreateInput {
     nullable: true,
   })
   description?: string | null;
-
-  @ApiProperty({
-    required: false,
-    type: () => DeviceWhereUniqueInput,
-  })
-  @ValidateNested()
-  @Type(() => DeviceWhereUniqueInput)
-  @IsOptional()
-  @Field(() => DeviceWhereUniqueInput, {
-    nullable: true,
-  })
-  device?: DeviceWhereUniqueInput | null;
 
   @ApiProperty({
     required: false,

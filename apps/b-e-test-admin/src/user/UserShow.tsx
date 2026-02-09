@@ -13,7 +13,6 @@ import {
 } from "react-admin";
 
 import { DBCCATEGORY_TITLE_FIELD } from "../dbcCategory/DbcCategoryTitle";
-import { DEVICE_TITLE_FIELD } from "../device/DeviceTitle";
 import { FILEIMPORTLOG_TITLE_FIELD } from "../fileImportLog/FileImportLogTitle";
 import { USER_TITLE_FIELD } from "./UserTitle";
 
@@ -47,13 +46,6 @@ export const UserShow = (props: ShowProps): React.ReactElement => {
               <TextField source={DBCCATEGORY_TITLE_FIELD} />
             </ReferenceField>
             <TextField label="Description" source="description" />
-            <ReferenceField
-              label="Device"
-              source="device.id"
-              reference="Device"
-            >
-              <TextField source={DEVICE_TITLE_FIELD} />
-            </ReferenceField>
             <ReferenceField
               label="FileImportLog"
               source="fileimportlog.id"

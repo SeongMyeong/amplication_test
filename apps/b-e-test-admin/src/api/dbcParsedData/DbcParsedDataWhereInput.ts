@@ -1,6 +1,5 @@
 import { StringNullableFilter } from "../../util/StringNullableFilter";
 import { DbcCategoryWhereUniqueInput } from "../dbcCategory/DbcCategoryWhereUniqueInput";
-import { DeviceWhereUniqueInput } from "../device/DeviceWhereUniqueInput";
 import { FileImportLogWhereUniqueInput } from "../fileImportLog/FileImportLogWhereUniqueInput";
 import { StringFilter } from "../../util/StringFilter";
 import { IntNullableFilter } from "../../util/IntNullableFilter";
@@ -13,7 +12,6 @@ export type DbcParsedDataWhereInput = {
   dataType?: StringNullableFilter;
   dbcCategory?: DbcCategoryWhereUniqueInput;
   description?: StringNullableFilter;
-  device?: DeviceWhereUniqueInput;
   fileImportLog?: FileImportLogWhereUniqueInput;
   id?: StringFilter;
   rawData?: StringNullableFilter;

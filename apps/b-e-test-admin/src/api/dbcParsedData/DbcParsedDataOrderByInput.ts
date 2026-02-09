@@ -7,7 +7,6 @@ export type DbcParsedDataOrderByInput = {
   dataType?: SortOrder;
   dbcCategoryId?: SortOrder;
   description?: SortOrder;
-  deviceId?: SortOrder;
   fileImportLogId?: SortOrder;
   id?: SortOrder;
   rawData?: SortOrder;

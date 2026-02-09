@@ -15,7 +15,6 @@ import { StringNullableFilter } from "../../util/StringNullableFilter";
 import { Type } from "class-transformer";
 import { IsOptional, ValidateNested } from "class-validator";
 import { DbcCategoryWhereUniqueInput } from "../../dbcCategory/base/DbcCategoryWhereUniqueInput";
-import { DeviceWhereUniqueInput } from "../../device/base/DeviceWhereUniqueInput";
 import { FileImportLogWhereUniqueInput } from "../../fileImportLog/base/FileImportLogWhereUniqueInput";
 import { StringFilter } from "../../util/StringFilter";
 import { IntNullableFilter } from "../../util/IntNullableFilter";
@@ -79,18 +78,6 @@ class DbcParsedDataWhereInput {
     nullable: true,
   })
   description?: StringNullableFilter;
-
-  @ApiProperty({
-    required: false,
-    type: () => DeviceWhereUniqueInput,
-  })
-  @ValidateNested()
-  @Type(() => DeviceWhereUniqueInput)
-  @IsOptional()
-  @Field(() => DeviceWhereUniqueInput, {
-    nullable: true,
-  })
-  device?: DeviceWhereUniqueInput;
 
   @ApiProperty({
     required: false,

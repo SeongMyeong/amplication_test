@@ -40,12 +40,6 @@ export class DbcParsedDataControllerBase {
             }
           : undefined,
 
-        device: data.device
-          ? {
-              connect: data.device,
-            }
-          : undefined,
-
         fileImportLog: data.fileImportLog
           ? {
               connect: data.fileImportLog,
@@ -71,12 +65,6 @@ export class DbcParsedDataControllerBase {
         },
 
         description: true,
-
-        device: {
-          select: {
-            id: true,
-          },
-        },
 
         fileImportLog: {
           select: {
@@ -123,12 +111,6 @@ export class DbcParsedDataControllerBase {
 
         description: true,
 
-        device: {
-          select: {
-            id: true,
-          },
-        },
-
         fileImportLog: {
           select: {
             id: true,
@@ -172,12 +154,6 @@ export class DbcParsedDataControllerBase {
         },
 
         description: true,
-
-        device: {
-          select: {
-            id: true,
-          },
-        },
 
         fileImportLog: {
           select: {
@@ -226,12 +202,6 @@ export class DbcParsedDataControllerBase {
               }
             : undefined,
 
-          device: data.device
-            ? {
-                connect: data.device,
-              }
-            : undefined,
-
           fileImportLog: data.fileImportLog
             ? {
                 connect: data.fileImportLog,
@@ -257,12 +227,6 @@ export class DbcParsedDataControllerBase {
           },
 
           description: true,
-
-          device: {
-            select: {
-              id: true,
-            },
-          },
 
           fileImportLog: {
             select: {
@@ -316,12 +280,6 @@ export class DbcParsedDataControllerBase {
           },
 
           description: true,
-
-          device: {
-            select: {
-              id: true,
-            },
-          },
 
           fileImportLog: {
             select: {

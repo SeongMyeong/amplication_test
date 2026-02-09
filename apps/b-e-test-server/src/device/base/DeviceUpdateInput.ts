@@ -11,29 +11,10 @@ https://docs.amplication.com/how-to/custom-code
   */
 import { InputType, Field } from "@nestjs/graphql";
 import { ApiProperty } from "@nestjs/swagger";
-import { DbcParsedDataUpdateManyWithoutDevicesInput } from "./DbcParsedDataUpdateManyWithoutDevicesInput";
-import {
-  ValidateNested,
-  IsOptional,
-  IsString,
-  MaxLength,
-} from "class-validator";
-import { Type } from "class-transformer";
+import { IsString, MaxLength, IsOptional } from "class-validator";
 
 @InputType()
 class DeviceUpdateInput {
-  @ApiProperty({
-    required: false,
-    type: () => DbcParsedDataUpdateManyWithoutDevicesInput,
-  })
-  @ValidateNested()
-  @Type(() => DbcParsedDataUpdateManyWithoutDevicesInput)
-  @IsOptional()
-  @Field(() => DbcParsedDataUpdateManyWithoutDevicesInput, {
-    nullable: true,
-  })
-  dbcParsedDataItems?: DbcParsedDataUpdateManyWithoutDevicesInput;
-
   @ApiProperty({
     required: false,
     type: String,

@@ -12,7 +12,6 @@ import {
 } from "react-admin";
 
 import { DbcCategoryTitle } from "../dbcCategory/DbcCategoryTitle";
-import { DeviceTitle } from "../device/DeviceTitle";
 import { FileImportLogTitle } from "../fileImportLog/FileImportLogTitle";
 import { UserTitle } from "../user/UserTitle";
 
@@ -31,9 +30,6 @@ export const DbcParsedDataCreate = (props: CreateProps): React.ReactElement => {
           <SelectInput optionText={DbcCategoryTitle} />
         </ReferenceInput>
         <TextInput label="Description" multiline source="description" />
-        <ReferenceInput source="device.id" reference="Device" label="Device">
-          <SelectInput optionText={DeviceTitle} />
-        </ReferenceInput>
         <ReferenceInput
           source="fileImportLog.id"
           reference="FileImportLog"

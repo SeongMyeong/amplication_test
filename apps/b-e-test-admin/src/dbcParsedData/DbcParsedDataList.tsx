@@ -12,7 +12,6 @@ import {
 
 import Pagination from "../Components/Pagination";
 import { DBCCATEGORY_TITLE_FIELD } from "../dbcCategory/DbcCategoryTitle";
-import { DEVICE_TITLE_FIELD } from "../device/DeviceTitle";
 import { FILEIMPORTLOG_TITLE_FIELD } from "../fileImportLog/FileImportLogTitle";
 import { USER_TITLE_FIELD } from "../user/UserTitle";
 
@@ -37,9 +36,6 @@ export const DbcParsedDataList = (props: ListProps): React.ReactElement => {
           <TextField source={DBCCATEGORY_TITLE_FIELD} />
         </ReferenceField>
         <TextField label="Description" source="description" />
-        <ReferenceField label="Device" source="device.id" reference="Device">
-          <TextField source={DEVICE_TITLE_FIELD} />
-        </ReferenceField>
         <ReferenceField
           label="FileImportLog"
           source="fileimportlog.id"

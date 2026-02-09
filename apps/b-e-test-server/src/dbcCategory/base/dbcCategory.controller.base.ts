@@ -170,12 +170,6 @@ export class DbcCategoryControllerBase {
 
         description: true,
 
-        device: {
-          select: {
-            id: true,
-          },
-        },
-
         fileImportLog: {
           select: {
             id: true,

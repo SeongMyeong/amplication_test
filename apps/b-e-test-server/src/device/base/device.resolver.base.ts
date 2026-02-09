@@ -20,8 +20,6 @@ import { DeviceFindUniqueArgs } from "./DeviceFindUniqueArgs";
 import { CreateDeviceArgs } from "./CreateDeviceArgs";
 import { UpdateDeviceArgs } from "./UpdateDeviceArgs";
 import { DeleteDeviceArgs } from "./DeleteDeviceArgs";
-import { DbcParsedDataFindManyArgs } from "../../dbcParsedData/base/DbcParsedDataFindManyArgs";
-import { DbcParsedData } from "../../dbcParsedData/base/DbcParsedData";
 import { DeviceService } from "../device.service";
 @graphql.Resolver(() => Device)
 export class DeviceResolverBase {
@@ -93,19 +91,5 @@ export class DeviceResolverBase {
       }
       throw error;
     }
-  }
-
-  @graphql.ResolveField(() => [DbcParsedData], { name: "dbcParsedDataItems" })
-  async findDbcParsedDataItems(
-    @graphql.Parent() parent: Device,
-    @graphql.Args() args: DbcParsedDataFindManyArgs
-  ): Promise<DbcParsedData[]> {
-    const results = await this.service.findDbcParsedDataItems(parent.id, args);
-
-    if (!results) {
-      return [];
-    }
-
-    return results;
   }
 }

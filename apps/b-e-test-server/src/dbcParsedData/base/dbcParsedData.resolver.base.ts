@@ -21,7 +21,6 @@ import { CreateDbcParsedDataArgs } from "./CreateDbcParsedDataArgs";
 import { UpdateDbcParsedDataArgs } from "./UpdateDbcParsedDataArgs";
 import { DeleteDbcParsedDataArgs } from "./DeleteDbcParsedDataArgs";
 import { DbcCategory } from "../../dbcCategory/base/DbcCategory";
-import { Device } from "../../device/base/Device";
 import { FileImportLog } from "../../fileImportLog/base/FileImportLog";
 import { User } from "../../user/base/User";
 import { DbcParsedDataService } from "../dbcParsedData.service";
@@ -71,12 +70,6 @@ export class DbcParsedDataResolverBase {
             }
           : undefined,
 
-        device: args.data.device
-          ? {
-              connect: args.data.device,
-            }
-          : undefined,
-
         fileImportLog: args.data.fileImportLog
           ? {
               connect: args.data.fileImportLog,
@@ -105,12 +98,6 @@ export class DbcParsedDataResolverBase {
           dbcCategory: args.data.dbcCategory
             ? {
                 connect: args.data.dbcCategory,
-              }
-            : undefined,
-
-          device: args.data.device
-            ? {
-                connect: args.data.device,
               }
             : undefined,
 
@@ -161,21 +148,6 @@ export class DbcParsedDataResolverBase {
     @graphql.Parent() parent: DbcParsedData
   ): Promise<DbcCategory | null> {
     const result = await this.service.getDbcCategory(parent.id);
-
-    if (!result) {
-      return null;
-    }
-    return result;
-  }
-
-  @graphql.ResolveField(() => Device, {
-    nullable: true,
-    name: "device",
-  })
-  async getDevice(
-    @graphql.Parent() parent: DbcParsedData
-  ): Promise<Device | null> {
-    const result = await this.service.getDevice(parent.id);
 
     if (!result) {
       return null;
